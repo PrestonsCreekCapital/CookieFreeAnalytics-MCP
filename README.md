@@ -1,10 +1,10 @@
 # Cookie Free Analytics MCP
 
-Remote [Model Context Protocol](https://modelcontextprotocol.io) server for [Cookie Free Analytics](https://www.cookiefreeanalytics.com): cookieless web analytics, EU-hosted, GDPR.
+Remote [Model Context Protocol](https://modelcontextprotocol.io) server for [Cookie Free Analytics](https://www.cookiefreeanalytics.com), cookieless web analytics hosted in the EU.
 
-This repository is the public listing (Official MCP Registry, Glama, and install copy). The server itself runs at the product origin. There is nothing to `npm install`.
+This repository is the public listing (Official MCP Registry, Glama, and install copy). The server itself runs at the product origin. There is nothing to install.
 
-Operator: Prestons Creek Capital. Public contact: hello@cookiefreeanalytics.com.
+Public contact: hello@cookiefreeanalytics.com.
 
 | | |
 |---|---|
@@ -17,10 +17,7 @@ Operator: Prestons Creek Capital. Public contact: hello@cookiefreeanalytics.com.
 
 See your website visitors without a cookie banner, from your AI app.
 
-- **Hobby (free):** 5 tools: `get_traffic_pulse`, `get_top_pages`, `get_watch_status`, `add_website`, `get_tracking_script`, with small daily limits.
-- **Starter and Growth:** all 13 tools.
-
-The read tools return the same totals as the dashboard. They never return visitor hashes, raw IPs, or a user graph. The only write is `add_website` (needs the `sites:write` permission you approve on the consent screen). Nothing deletes data, changes settings, or sends mail.
+The server has 21 tools. They return the same totals as the dashboard and never return visitor hashes, raw IPs, or a user graph. Some tools depend on what is included in the signed-in account.
 
 ## Install
 
@@ -75,43 +72,42 @@ VS Code opens a browser for OAuth on first connect.
 
 ### Grok
 
-[grok.com/connectors](https://grok.com/connectors) → custom connector → the same URL. There is no Grok public catalog entry to search for.
+[grok.com/connectors](https://grok.com/connectors) → custom connector → the same URL.
 
 ## OAuth flow
 
 1. The client `GET`s RFC 9728 metadata for `https://www.cookiefreeanalytics.com/mcp`.
 2. PKCE S256 + dynamic client registration. You do not paste a Client ID or Client Secret.
-3. Browser sign-in on cookiefreeanalytics.com (any plan, Hobby included), then **Allow** on the consent screen. Scopes: `analytics:read`, `sites:write`.
+3. Browser sign-in on cookiefreeanalytics.com, then **Allow** on the consent screen. Scopes: `analytics:read`, `sites:write`.
 4. The client calls `POST /mcp` with the access token.
 
 curl and scripts may still send `Authorization: Bearer` with a hashed token from **Plan → Account → Read API** (`cfa_live_…`, shown once). Do not commit that token.
 
 ## Tools
 
-Free on Hobby:
-
-| Tool | Does | Hobby daily limit |
-|---|---|---|
-| `get_traffic_pulse` | Visitors, visits and pageviews for today, yesterday, the last 7 days and the 7 days before | 20 |
-| `get_top_pages` | Top 5 pages over the last 7 days | 10 |
-| `get_watch_status` | Are the watched pages up? | 10 |
-| `add_website` | Adds a website to your account (checks the address, skips duplicates, respects the plan's site limit) and returns its id | 10 |
-| `get_tracking_script` | The one line to paste, simple steps for WordPress, Wix, Squarespace, Shopify, Webflow, plain HTML and Google Tag Manager, a note to send your web person, and whether visits are arriving yet | 30 |
-
-Paid plans add:
-
-| Tool | Returns |
+| Tool | What it does |
 |---|---|
-| `list_sites` | Sites the account owns |
-| `get_overview` | Visitors, visits, pageviews, bounce, duration, live, previous period |
-| `get_pages` | Top pages |
-| `get_sources` | Top sources |
-| `get_live` | Last pageview per visitor in five minutes (no heartbeat) |
-| `get_funnels` | Linear same-day funnels (Growth) |
-| `get_watch` | Uptime, TTFB, TLS, current state (Starter and Growth) |
-| `get_watch_incidents` | Open and recent Watch incidents (Starter and Growth) |
-
-`range` is `today`, `7d`, `30d`, `90d`, or `YYYY-MM-DD..YYYY-MM-DD`. `f` is the same filter string the dashboard puts in the URL.
+| `list_sites` | Lists the websites on the account with their site id, domain, timezone and plan |
+| `get_overview` | Headline visitors, visits, pageviews, bounce rate and change versus the previous period |
+| `get_breakdown` | Top pages, hostnames, custom properties, sources or referrers for a site |
+| `get_live` | Active visitors and paths seen in the last 5 minutes |
+| `get_events` | Custom event counts and property breakdowns |
+| `get_revenue` | E-commerce and Stripe-matched revenue totals per currency, event and day |
+| `get_funnels` | Conversion funnels with step visitors, period comparison and revenue attribution |
+| `get_search_console` | Live Google Search Console data: top queries, SEO opportunities, branded share, clicks vs visits |
+| `get_watch` | Watch uptime state, response time, TLS status and recent incidents for a site |
+| `list_goals` | Conversion goals with conversion counts |
+| `save_goal` | Creates or updates a conversion goal |
+| `delete_goal` | Deletes a conversion goal |
+| `list_segments` | Saved filter segments for a site |
+| `save_segment` | Creates or updates a saved filter segment |
+| `delete_segment` | Deletes a saved filter segment |
+| `list_annotations` | Chart annotations for a site over a date range |
+| `save_annotation` | Creates, updates or restores a chart annotation |
+| `delete_annotation` | Deletes a chart annotation (it can be restored with `save_annotation`) |
+| `add_website` | Adds a website by domain and returns its site id and install steps |
+| `get_tracking_script` | The cookie-free script tag and plain install steps for a site |
+| `get_site_access` | Site team members and ownership transfer status |
 
 The server accepts protocol `2026-07-28` and the older handshake (`2025-11-25` back to `2024-11-05`). There is no package to run.
 
@@ -125,4 +121,4 @@ The server accepts protocol `2026-07-28` and the older handshake (`2025-11-25` b
 
 ## License
 
-MIT. Operator: Prestons Creek Capital.
+MIT.
